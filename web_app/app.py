@@ -64,7 +64,7 @@ def predict():
             img_bytes = file.read()
             nparr = np.frombuffer(img_bytes, np.uint8)
             img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-        elif request.json and 'image' in request.json:
+        elif request.is_json and request.json and 'image' in request.json:
             # Base64 string
             img_data = request.json['image']
             if ',' in img_data:
@@ -79,7 +79,18 @@ def predict():
             return jsonify({'error': 'Invalid image format'}), 400
 
         # Run inference
-        conf_threshold = float(request.form.get('conf', request.json.get('conf', 0.25) if request.json else 0.25))
+        conf_threshold = 0.25
+        if 'conf' in request.form:
+            try:
+                conf_threshold = float(request.form['conf'])
+            except ValueError:
+                pass
+        elif request.is_json and request.json and 'conf' in request.json:
+            try:
+                conf_threshold = float(request.json['conf'])
+            except ValueError:
+                pass
+        
         results = model.predict(source=img, conf=conf_threshold, save=False, verbose=False)
         result = results[0]
 

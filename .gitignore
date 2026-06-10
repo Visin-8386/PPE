@@ -21,3 +21,6 @@ env/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+# Pytest cache
+.pytest_cache/
