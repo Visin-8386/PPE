@@ -44,7 +44,7 @@ def main():
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
         
-    annotated_img = result.plot()
+    annotated_img = result.plot(line_width=1, font_size=6)
     cv2.imwrite(args.output, annotated_img)
     print(f"✓ Saved annotated image to: {args.output}")
 

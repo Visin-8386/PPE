@@ -99,7 +99,7 @@ def predict():
         counts = {}
         
         # Get annotated image
-        annotated_img = result.plot()
+        annotated_img = result.plot(line_width=1, font_size=6)
         _, buffer = cv2.imencode('.jpg', annotated_img)
         encoded_image = base64.b64encode(buffer).decode('utf-8')
 
@@ -160,7 +160,7 @@ def gen_frames(conf_val=0.25):
             
             # Predict frame
             results = model.predict(source=frame, conf=conf_val, verbose=False)
-            annotated_frame = results[0].plot()
+            annotated_frame = results[0].plot(line_width=1, font_size=6)
             
             # Encode frame to JPEG
             ret, buffer = cv2.imencode('.jpg', annotated_frame)
