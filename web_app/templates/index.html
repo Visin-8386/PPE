@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Detection & Safety Compliance Monitor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div class="logo-text">
+                    <h1>PPE Monitor</h1>
+                    <span>YOLO11n AI Engine</span>
+                </div>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <!-- Mode Selector -->
+            <div class="control-group">
+                <label class="group-title">Chế độ kiểm thử</label>
+                <div class="mode-tabs">
+                    <button class="mode-tab active" id="tab-image" data-mode="image">
+                        <i class="fa-regular fa-image"></i> Ảnh Tĩnh
+                    </button>
+                    <button class="mode-tab" id="tab-webcam" data-mode="webcam">
+                        <i class="fa-solid fa-video"></i> Webcam Realtime
+                    </button>
+                    <button class="mode-tab" id="tab-video" data-mode="video">
+                        <i class="fa-solid fa-clapperboard"></i> Tệp Video
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings Slider -->
+            <div class="control-group">
+                <div class="slider-header">
+                    <label for="conf-threshold" class="group-title">Ngưỡng tin cậy (Confidence)</label>
+                    <span id="conf-val-display">0.25</span>
+                </div>
+                <input type="range" id="conf-threshold" min="0.05" max="0.95" step="0.05" value="0.25" class="range-slider">
+                <span class="slider-caption">Lọc bỏ các nhận diện dưới mức tin cậy này.</span>
+            </div>
+
+            <!-- Quick Action -->
+            <div class="control-group action-group">
+                <label class="group-title">Hành động nhanh</label>
+                <button class="btn btn-secondary" id="btn-load-sample">
+                    <i class="fa-solid fa-images"></i> Chạy ảnh mẫu
+                </button>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <!-- Compliance Panel -->
+            <div class="safety-panel">
+                <h3 class="panel-subtitle">Trạng thái An toàn</h3>
+                <div class="safety-card status-neutral" id="safety-card">
+                    <div class="status-icon-container">
+                        <i class="fa-solid fa-circle-info status-icon" id="safety-icon"></i>
+                    </div>
+                    <div class="status-info">
+                        <h4 id="safety-title">Chờ kiểm tra</h4>
+                        <p id="safety-desc">Tải ảnh/video hoặc bật webcam để bắt đầu giám sát.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Colors Info -->
+            <div class="legend-panel">
+                <h3 class="panel-subtitle">Chú giải nhãn</h3>
+                <div class="legend-list">
+                    <div class="legend-item"><span class="color-dot bg-hardhat"></span> Hardhat (Mũ)</div>
+                    <div class="legend-item"><span class="color-dot bg-vest"></span> Safety Vest (Áo)</div>
+                    <div class="legend-item"><span class="color-dot bg-mask"></span> Mask (Khẩu trang)</div>
+                    <div class="legend-item"><span class="color-dot bg-violation"></span> NO- (Vi phạm/Thiếu)</div>
+                    <div class="legend-item"><span class="color-dot bg-person"></span> Person (Người)</div>
+                    <div class="legend-item"><span class="color-dot bg-other"></span> Thiết bị/Xe cộ</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div class="header-title">
+                    <h2>Hệ thống Giám sát Trang thiết bị Bảo hộ Lao động</h2>
+                    <p>Ứng dụng kiểm thử mô hình YOLO11n PPE trên thời gian thực</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="indicator-dot"></span>
+                    <span class="indicator-text">Mô hình đã tải thành công</span>
+                </div>
+            </header>
+
+            <!-- Working Area -->
+            <div class="workspace-area">
+                <!-- Visualizer Viewport -->
+                <div class="visualizer-card">
+                    <div class="visualizer-header">
+                        <span class="view-title" id="view-mode-title"><i class="fa-regular fa-image"></i> Chế độ Ảnh tĩnh</span>
+                        <div class="visualizer-actions" id="webcam-controls" style="display: none;">
+                            <button class="btn btn-primary btn-sm" id="btn-toggle-webcam">
+                                <i class="fa-solid fa-play"></i> Bật Webcam
+                            </button>
+                        </div>
+                        <div class="visualizer-actions" id="video-controls" style="display: none;">
+                            <button class="btn btn-primary btn-sm" id="btn-play-video" disabled>
+                                <i class="fa-solid fa-play"></i> Chạy Video
+                            </button>
+                        </div>
+                    </div>
+                    <div class="viewport-body">
+                        <!-- Dropzone (for Image & Video upload) -->
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-zone-prompt">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                <h3>Kéo thả ảnh hoặc video vào đây</h3>
+                                <p>Hoặc nhấp vào đây để chọn tệp từ máy tính</p>
+                                <span class="file-limits">Định dạng hỗ trợ: JPG, PNG, MP4, AVI</span>
+                                <input type="file" id="file-input" class="file-input" accept="image/*,video/*">
+                            </div>
+                        </div>
+
+                        <!-- Result Display Panel -->
+                        <div class="display-container" id="display-container" style="display: none;">
+                            <!-- Dynamic rendering wrapper -->
+                            <div class="media-wrapper">
+                                <img id="result-img" class="result-media" src="" alt="Detections Result">
+                                <video id="source-video" class="result-media" style="display: none;" controls></video>
+                                <canvas id="processing-canvas" style="display: none;"></canvas>
+                            </div>
+                            
+                            <!-- Overlay Loading Spinner -->
+                            <div class="overlay-spinner" id="processing-spinner" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>Đang phân tích khung hình...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Statistics Panel -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <h3><i class="fa-solid fa-chart-simple"></i> Thống kê Nhận dạng</h3>
+                        <span class="badge" id="total-objects-badge">0 đối tượng</span>
+                    </div>
+                    <div class="stats-body">
+                        <div class="objects-list" id="stats-list">
+                            <div class="empty-stats">
+                                <i class="fa-solid fa-chart-pie"></i>
+                                <p>Chưa có dữ liệu nhận dạng. Hãy tải ảnh/video hoặc bắt đầu ghi hình từ webcam.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Custom JS -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

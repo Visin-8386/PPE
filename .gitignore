@@ -1,0 +1,23 @@
+# Large files and archives
+results.zip
+brain/
+
+# YOLO intermediate checkpoints (individual epochs) to save space and avoid GitHub size limits
+results/runs/detect/ppe_phase1/weights/epoch*.pt
+results/runs/detect/ppe_phase2/weights/epoch*.pt
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS specific files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+{
+  "model": "yolo11n",
+  "imgsz": 800,
+  "epochs_trained": 218,
+  "phase1": {
+    "epochs": 150,
+    "best_epoch": 143,
+    "mAP50": 0.83147,
+    "mAP50_95": 0.41264
+  },
+  "phase2": {
+    "epochs": 68,
+    "best_epoch": 38,
+    "mAP50": 0.84834,
+    "mAP50_95": 0.51243
+  },
+  "val": {
+    "mAP50": 0.8414051399179977,
+    "mAP50_95": 0.5105870262701243
+  },
+  "test": {
+    "mAP50": 0.8038849150298736,
+    "mAP50_95": 0.4811404866903209
+  },
+  "tta": {
+    "mAP50": 0.800636299685985,
+    "mAP50_95": 0.48638310503652105
+  },
+  "hyperparameters": {
+    "phase1": {
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "lrf": 0.1,
+      "warmup_epochs": 3,
+      "label_smoothing": 0.05,
+      "copy_paste": 0.1,
+      "mixup": 0.15,
+      "erasing": 0.4
+    },
+    "phase2": {
+      "optimizer": "AdamW",
+      "lr0": 0.0001,
+      "lrf": 0.01,
+      "warmup_epochs": 1,
+      "label_smoothing": 0.0,
+      "copy_paste": 0.0,
+      "mixup": 0.0,
+      "erasing": 0.0
+    }
+  }
+}
