@@ -8,8 +8,14 @@ def main():
     parser = argparse.ArgumentParser(description="Test trained YOLO11n PPE model on a single image.")
     parser.add_argument("--image", type=str, help="Path to the test image.")
     parser.add_argument("--conf", type=float, default=0.25, help="Confidence threshold.")
-    parser.add_argument("--weights", type=str, default=r"d:\PPE\results\OUTPUT\weights\best.pt", help="Path to model weights.")
-    parser.add_argument("--output", type=str, default=r"d:\PPE\results\predictions\test_result.jpg", help="Path to save output annotated image.")
+    
+    # Use relative paths for portability - Adjusted for scripts/ folder
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    default_weights = os.path.join(base_dir, "results", "OUTPUT", "weights", "best.pt")
+    default_output = os.path.join(base_dir, "results", "predictions", "test_result.jpg")
+
+    parser.add_argument("--weights", type=str, default=default_weights, help="Path to model weights.")
+    parser.add_argument("--output", type=str, default=default_output, help="Path to save output annotated image.")
     args = parser.parse_args()
 
     # If image path is not provided, ask interactively

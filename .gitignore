@@ -1,6 +1,7 @@
 # Large files and archives
 results.zip
 brain/
+data/
 
 # YOLO intermediate checkpoints (individual epochs) to save space and avoid GitHub size limits
 results/runs/detect/ppe_phase1/weights/epoch*.pt

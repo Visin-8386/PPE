@@ -10,18 +10,23 @@ import io
 
 app = Flask(__name__)
 
+# Determine project root and paths relatively for portability
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(BASE_DIR)
+
 # Add workspace path to system path if needed
-sys.path.append(r"d:\PPE")
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 
 # Load YOLO11n PPE model
-MODEL_PATH = r"d:\PPE\results\OUTPUT\weights\best.pt"
+MODEL_PATH = os.path.join(PROJECT_ROOT, "results", "OUTPUT", "weights", "best.pt")
 print(f"Loading YOLO11n PPE model from {MODEL_PATH}...")
 if not os.path.exists(MODEL_PATH):
     print(f"ERROR: Model weights not found at {MODEL_PATH}")
-    # Fallback to check other paths
+    # Fallback to check other paths relative to PROJECT_ROOT
     fallback_paths = [
-        r"d:\PPE\results\runs\detect\ppe_phase2\weights\best.pt",
-        r"d:\PPE\results\runs\detect\ppe_phase1\weights\best.pt"
+        os.path.join(PROJECT_ROOT, "results", "runs", "detect", "ppe_phase2", "weights", "best.pt"),
+        os.path.join(PROJECT_ROOT, "results", "runs", "detect", "ppe_phase1", "weights", "best.pt")
     ]
     for p in fallback_paths:
         if os.path.exists(p):
